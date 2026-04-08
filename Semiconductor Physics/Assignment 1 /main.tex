@@ -1,0 +1,222 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[swedish]{babel}
+\usepackage{amsmath, amssymb, siunitx}
+\usepackage{physics}
+\usepackage{geometry}
+\usepackage{graphicx}
+\geometry{margin=2.5cm}
+
+\title{ESSF20 Uppgift 1}
+\author{Sugata Sarker med Andrej Nikolic (Elektroteknik)}
+\date{6th April 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Lösningar:}
+
+För det grå området gäller att kisel från början var dopat med arsenik
+(donatorer) med koncentrationen
+\[
+N_D = 5 \cdot 10^{22}\,\si{m^{-3}}
+\]
+och att området därefter dopats med gallium (acceptorer) med koncentrationen
+\[
+N_A = 7 \cdot 10^{22}\,\si{m^{-3}}.
+\]
+
+Eftersom både donatorer och acceptorer finns samtidigt måste man först
+beräkna nettodopningen:
+\[
+N_A - N_D = 7\cdot 10^{22} - 5\cdot 10^{22}
+= 2\cdot 10^{22}\,\si{m^{-3}}.
+\]
+
+Vi antar full jonisation vid \(T=300\,\si{K}\).
+
+\vspace{1em}
+
+\subsection*{a) Är materialet n-typ eller p-typ?}
+
+Eftersom acceptorkoncentrationen är större än donatorkoncentrationen gäller
+\[
+N_A > N_D.
+\]
+Därför blir nettodopningen av acceptortyp, vilket innebär att materialet är
+\[
+\boxed{\text{p-typ}}.
+\]
+
+\subsection*{b) Är det elektroner eller hål som är minoritetsladdningsbärare?}
+
+I ett p-typmaterial är hål majoritetsladdningsbärare. Därför är elektroner
+minoritetsladdningsbärare.
+
+\[
+\boxed{\text{Minoritetsladdningsbärare: elektroner}}
+\]
+\[
+\boxed{\text{Majoritetsladdningsbärare: hål}}
+\]
+
+\subsection*{c) Beräkna minoritets- respektive majoritetsladdningsbärarkoncentrationerna vid \(300\,\si{K}\)}
+
+\[
+p  \approx N_A - N_D = 2\cdot 10^{22}\,\si{m^{-3}}.
+\]
+
+För minoritetskoncentrationen använder vi massverkans lag:
+\[
+n p = n_i^2.
+\]
+
+Formelsamning för kursen ger vid \(300\,\si{K}\):
+\[
+n_i \approx 1\cdot 10^{16}\,\si{m^{-3}}.
+\]
+
+Därmed fås
+\[
+n = \frac{n_i^2}{p}
+= \frac{(1\cdot 10^{16})^2}{2\cdot 10^{22}}
+= \frac{1\cdot 10^{32}}{2\cdot 10^{22}}
+= 0.5\cdot 10^{10}\,\si{m^{-3}}.
+= 5\cdot 10^{9}\,\si{m^{-3}}.
+\]
+
+Alltså:
+\[
+\boxed{p \approx 2.0\cdot 10^{22}\,\si{m^{-3}}}
+\]
+\[
+\boxed{n \approx 5\cdot 10^{9}\,\si{m^{-3}}}
+\]
+
+\subsection*{d) Beräkna resistansen}
+
+Resistansen ges av
+\[
+R = \rho \frac{L}{A},
+\]
+där \(\rho\) är resistiviteten.
+
+Ledningsförmågan är
+\[
+\sigma = e(\mu_n n + \mu_p p).
+\]
+
+Eftersom materialet är p-typ och \(p \gg n\) får vi:
+\[
+\sigma \approx e\mu_p p
+\]
+
+Vi använder
+\[
+e = 1.60\cdot 10^{-19}\,\si{C},
+\qquad
+\mu_p \approx 0.045\,\si{m^2/(V\,s)}.
+\]
+
+Då fås
+\[
+\sigma \approx (1.602\cdot 10^{-19})(0.045)(2.0\cdot 10^{22})
+= 144.18\,\si{S/m}.
+\]
+
+Alltså blir resistiviteten
+\[
+\rho = \frac{1}{\sigma}
+= \frac{1}{144.18}
+\approx 6.94\cdot 10^{-3}\,\si{\ohm\,m}.
+\]
+
+Dimensionerna är:
+\[
+L = 40\,\si{\micro m} = 4.0\cdot 10^{-5}\,\si{m},
+\]
+\[
+b = 3\,\si{\micro m} = 3.0\cdot 10^{-6}\,\si{m},
+\]
+\[
+t = 400\,\si{nm} = 4.0\cdot 10^{-7}\,\si{m}.
+\]
+
+Tvärsnittsarean blir
+\[
+A = bt = (3.0\cdot 10^{-6})(4.0\cdot 10^{-7})
+= 1.2\cdot 10^{-12}\,\si{m^2}.
+\]
+
+Nu kan resistansen beräknas:
+\[
+R = \rho \frac{L}{A}
+= (6.94\cdot 10^{-3})\frac{4.0\cdot 10^{-5}}{1.2\cdot 10^{-12}}.
+\]
+
+\[
+R \approx 2.31\cdot 10^{5}\,\si{\ohm}.
+\]
+
+Alltså:
+\[
+\boxed{R \approx 2.3\cdot 10^5\,\si{\ohm} = 230\,\si{k\ohm}}
+\]
+\subsection*{e) Beräkna avståndet mellan valensbandskanten \(E_V\) och Ferminivån \(E_F\)}
+
+För ett p-typmaterial gäller
+\[
+p = N_V e^{-\frac{E_F - E_V}{kT}}
+\]
+
+Löser vi ut \(E_F - E_V\) får vi
+\[
+E_F - E_V = kT \ln\left(\frac{N_V}{p_0}\right)
+\]
+
+För kisel vid \(300\,\si{K}\):
+\[
+N_V \approx 1.04 \cdot 10^{25}\,\si{m^{-3}},
+\qquad
+kT \approx 0.0259\,\si{eV}
+\]
+
+Insättning ger:
+\[
+E_F - E_V
+= 0.0259 \ln\left(\frac{1.04 \cdot 10^{25}}{2.0 \cdot 10^{22}}\right)
+\]
+
+\[
+\frac{1.04 \cdot 10^{25}}{2.0 \cdot 10^{22}} = 520
+\]
+
+och
+\[
+\ln(520) \approx 6.25
+\]
+
+Därför:
+\[
+E_F - E_V \approx 0.0259 \cdot 6.25 \approx 0.162\,\si{eV}
+\]
+
+Slutligen får vi:
+\[
+\boxed{E_F - E_V \approx 0.16\,\si{eV}}
+\]
+
+\vspace{1em}
+
+Eftersom materialet är p-typ ligger \(E_F\) nära valensbandet. Så vi får:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{image.png}
+
+\caption{Enkel skiss av förhållandet}
+\end{figure}
+
+\end{document}
